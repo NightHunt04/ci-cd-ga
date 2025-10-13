@@ -1,0 +1,10 @@
+name: Hey there
+
+on:
+  workflow_dispatch:
+
+jobs:
+  echo-hello-bash:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Hey there"
