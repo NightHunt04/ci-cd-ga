@@ -1,0 +1,25 @@
+name: More step deps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  say-hey:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "hey there from shell"
+
+  say-hey-inline-python:
+    runs-on: ubuntu-24.04
+    needs: say-hey
+    steps:
+      - run: print("Hey, this is after say-hey got over")
+        shell: python
+
+  say-hey-js-action:
+    runs-on: ubuntu-24.04
+    needs: say-hey-inline-python
+    steps:
+      - uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: "this is after say-hey-inline-python got over"
