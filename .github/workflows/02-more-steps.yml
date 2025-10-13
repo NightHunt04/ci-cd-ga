@@ -1,0 +1,23 @@
+name: More steps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  say-hey:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "hey there, this is workflow"
+
+  say-hey-inline-python:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: print("Hey from python")
+        shell: python
+
+  say-hey-action:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: "world (from js action)"
