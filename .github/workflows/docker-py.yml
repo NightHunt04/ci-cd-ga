@@ -14,5 +14,8 @@ jobs:
         id: dockercont
         uses: ./container-docker
         with:
-          naam: github-the-great
+          naam: "github-the-great"
+
+      - name: Output
+        run: echo "this is output:${{ steps..dockercont.outputs.greeting }}"
 
