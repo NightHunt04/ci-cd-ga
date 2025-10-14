@@ -10,8 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      uses: ./container-docker
-      with:
-        naam: github-the-great
+      - uses: actions/checkout@v4
+      - name: Build the Docker image
+        uses: ./container-docker
+        id: dockercont
+        with:
+          naam: github-the-great
+      - name: Outputs
+        run: echo "This is output: ${{ steps.dockercont.outputs.greeting }}"
