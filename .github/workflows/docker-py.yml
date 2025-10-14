@@ -16,5 +16,3 @@ jobs:
         with:
           naam: github-the-great
 
-      - name: Outputs
-        run: echo "This is output: ${{ steps.dockercont.outputs.greeting }}"
