@@ -1,0 +1,15 @@
+name: Hello world docker action
+description: Prints hello world
+inputs:
+  naam:
+    description: Naam to greet
+    required: true
+    default: duniya
+outputs:
+  greeting:
+    description: Greetings
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - ${{ inputs.naam }}
