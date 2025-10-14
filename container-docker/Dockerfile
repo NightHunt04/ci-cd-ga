@@ -4,4 +4,4 @@ WORKDIR /app
 
 COPY main.py /app/main.py
 
-ENTRYPOINT [ "python", "main.py" ]
+ENTRYPOINT [ "python", "/app/main.py" ]
